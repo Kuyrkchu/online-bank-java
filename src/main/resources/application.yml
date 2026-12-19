@@ -1,0 +1,58 @@
+server:
+  # По умолчанию 8081: порт 8080 часто занят на машинах разработчиков (например, Steam web helper). Переопределяется через PORT.
+  port: ${PORT:8081}
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: hackbank
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/hackbank;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=10000}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  h2:
+    console:
+      enabled: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+app:
+  jwt:
+    # Демо-значение только для локального запуска. Для публичного демо задайте JWT_SECRET — случайную строку не короче 32 байт.
+    secret: ${JWT_SECRET:hackbank-demo-jwt-secret-change-me-in-production-2026}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@bank.local}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin12345!}
+    demo-email: ${SEED_DEMO_EMAIL:demo@bank.local}
+    demo-password: ${SEED_DEMO_PASSWORD:Demo12345!}
+    alice-email: ${SEED_ALICE_EMAIL:alice@bank.local}
+    alice-password: ${SEED_ALICE_PASSWORD:Alice12345!}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    org.hibernate.SQL: WARN
